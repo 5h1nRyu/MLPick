@@ -46,7 +46,7 @@ test("the phone stays centered and the assistant fits its content", { skip: !chr
       <div id="teleports"><div class="m--popup-base"></div></div>
     </div>
     ${state === "open" ? '<aside class="mlch-sidebar"><div class="mlch-panel-stack"><section class="mlch-panel">' +
-      '<header class="mlch-header"><span class="mlch-symbol"></span><h2>预测助手</h2></header>' +
+      '<header class="mlch-header"><span class="mlch-symbol"></span><h2>MLPick</h2></header>' +
       '<div class="mlch-panel-body">' + features + '</div>' +
       '<footer class="mlch-home-footer"><button class="mlch-fill">一键填入</button>' +
       '<div class="mlch-home-meta"><div class="mlch-author"><span class="mlch-avatar"></span>' +
@@ -61,7 +61,7 @@ test("the phone stays centered and the assistant fits its content", { skip: !chr
       '<div class="mlch-panel-body"><div style="height:700px"></div></div>' +
       '<div class="mlch-actions mlch-share-actions"><button>复制图片</button></div></section></aside>' :
       state === "closed" ? '<aside class="mlch-sidebar" data-mlch-collapsed>' +
-      '<button class="mlch-reopen">预测助手</button></aside>' : ''}`;
+      '<button class="mlch-reopen">MLPick</button></aside>' : ''}`;
   const scenarios = [[1200, "open", 720], [900, "open", 720], [900, "open", 340], [899, "open"], [375, "none"],
     [1200, "none"], [1200, "closed"], [900, "closed"]];
   const fixture = `<!doctype html><body><script>

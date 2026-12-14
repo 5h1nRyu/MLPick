@@ -4,6 +4,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
   if (root.hasAttribute("data-mlch-helper")) return;
   root.setAttribute("data-mlch-helper", "");
 
+  const appName = "MLPick";
   const partnerId = 17;
   const kinds = ["mleague_1st", "mleague_2nd", "mleague_3rd", "mleague_4th"];
   const predictionPath = "/mvp/mleague";
@@ -32,7 +33,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
   const preferences = readPreferences();
   let collapsed = true;
   const sidebar = element("aside", "mlch-sidebar");
-  sidebar.setAttribute("aria-label", "预测助手");
+  sidebar.setAttribute("aria-label", appName);
   let hiddenCards = new Set();
   let match = null;
   let lastRequest = 0;
@@ -645,7 +646,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
     const section = element("section", "mlch-panel");
     const header = element("header", "mlch-header");
     const leading = home ? symbol("cards") :
-      action("mlch-symbol mlch-header-action", "back", "返回预测助手", () => openPanel("home"), true);
+      action("mlch-symbol mlch-header-action", "back", `返回 ${appName}`, () => openPanel("home"), true);
     const heading = element("h2", "", title);
     heading.tabIndex = -1;
     header.append(leading, heading);
@@ -655,7 +656,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
   }
 
   function createPanel() {
-    const { section: home, content: homeContent } = pageSection("预测助手", true);
+    const { section: home, content: homeContent } = pageSection(appName, true);
     const descriptions = [
       ["bolt", "一键填入", "自动读取官网对阵并填入选手最高倍率卡片"],
       ["swap", "长按换位", "长按已选卡片可以更换顺位"],
@@ -738,7 +739,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
     status.setAttribute("role", "status");
     shareActions.append(save, copy);
     share.append(shareActions, status);
-    const toggle = action("mlch-reopen", null, "预测助手", () => changeCollapsed(false));
+    const toggle = action("mlch-reopen", null, appName, () => changeCollapsed(false));
     toggle.setAttribute("aria-expanded", "false");
     const stack = element("div", "mlch-panel-stack");
     stack.append(home, settings);

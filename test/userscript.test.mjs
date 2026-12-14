@@ -312,14 +312,23 @@ test("new pages begin collapsed even after expanding or upgrading with an old pr
   const saved = new Map([["mlcardhelper:preferences", JSON.stringify({ strategy: "random", collapsed: false })]]);
   const home = await open({ pathname: "/home", saved }, false);
   const toggle = home.document.querySelector(".mlch-reopen");
+  assert.equal(toggle.lastElementChild.textContent, "MLPick");
   assert.equal(toggle.hidden, false);
-  assert.equal(home.button().closest(".mlch-panel").hidden, true);
+  const homePanel = home.button().closest(".mlch-panel");
+  assert.equal(homePanel.hidden, true);
   toggle.dispatchEvent(new Event("click"));
-  assert.equal(home.button().closest(".mlch-panel").hidden, false);
+  assert.equal(homePanel.hidden, false);
+  assert.equal(homePanel.firstElementChild.lastElementChild.textContent, "MLPick");
 
   const prediction = await open({ saved }, false);
-  assert.equal(prediction.document.querySelector(".mlch-reopen").hidden, false);
-  assert.equal(prediction.button().closest(".mlch-panel").hidden, true);
+  const predictionToggle = prediction.document.querySelector(".mlch-reopen");
+  assert.equal(predictionToggle.lastElementChild.textContent, "MLPick");
+  assert.equal(predictionToggle.hidden, false);
+  const predictionPanel = prediction.button().closest(".mlch-panel");
+  assert.equal(predictionPanel.hidden, true);
+  predictionToggle.dispatchEvent(new Event("click"));
+  assert.equal(predictionPanel.hidden, false);
+  assert.equal(predictionPanel.firstElementChild.lastElementChild.textContent, "MLPick");
   const random = prediction.document.querySelector(".mlch-sidebar").querySelectorAll(".mlch-strategy")
     .find(input => input.value === "random");
   assert.equal(random.checked, true);
@@ -632,7 +641,7 @@ test("panel preferences survive reload and exclude already selected players when
   assert.equal(sidebar.hasAttribute("data-mlch-collapsed"), true);
   const reopenButton = sidebar.querySelector(".mlch-reopen");
   assert.equal(reopenButton.hidden, false);
-  assert.deepEqual(reopenButton.children.map(child => child.textContent), ["预测助手"]);
+  assert.deepEqual(reopenButton.children.map(child => child.textContent), ["MLPick"]);
 
   const reopened = await open({ saved, selections: [3, null, null, null] }, false);
   const restored = reopened.document.querySelector(".mlch-sidebar");
