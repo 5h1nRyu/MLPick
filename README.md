@@ -6,9 +6,9 @@
 
 ## 实际效果截图
 
-| 预测助手首页 | 设置 |
+| MLPick 首页 | 设置 |
 | --- | --- |
-| ![预测助手首页，含一键填入和设置入口](docs/screenshots/assistant.png) | ![设置界面，含覆盖开关、默认排序策略和版本号](docs/screenshots/settings.png) |
+| ![MLPick 首页，含一键填入和设置入口](docs/screenshots/assistant.png) | ![设置界面，含覆盖开关、默认排序策略和版本号](docs/screenshots/settings.png) |
 
 截图来自在浏览器中运行的助手，使用演示赛况展示预测开放时的界面。
 
