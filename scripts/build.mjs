@@ -12,7 +12,7 @@ const [manifestText, phoneIdentity, phoneLayout, officialModule, orical, css, us
     "manifest.json", "phone-identity.js", "phone-layout.js", "official.mjs",
     "orical.js", "orical.css", "userscript/start.js", "LICENSE"
   ].map(read));
-const { name, version } = JSON.parse(manifestText);
+const { name, version, icons } = JSON.parse(manifestText);
 const userscriptFile = name + ".user.js";
 const metadataFile = name + ".meta.js";
 const args = process.argv.slice(2);
@@ -27,6 +27,7 @@ const metadata = [
   "// @namespace    " + repository,
   "// @version      " + version,
   "// @description  ORICAL 着顺预测的卡牌筛选、一键填入和长按换位",
+  "// @icon         data:image/png;base64," + (await readFile(new URL(icons[48], root))).toString("base64"),
   "// @license      MIT",
   "// @match        https://m-league.orical.jp/*",
   "// @run-at       document-start",
@@ -89,6 +90,7 @@ await Promise.all([
 if (args.includes("--extension-zip")) {
   const extensionFiles = [
     "README.md", "LICENSE", "manifest.json", "background.js", "phone-rules.json", "phone-identity.js",
+    ...Object.values(icons),
     "docs/screenshots/assistant.png", "docs/screenshots/settings.png",
     "phone-layout.js", "official.mjs", "official-bridge.js", "orical.js", "orical-entry.js", "orical.css"
   ];

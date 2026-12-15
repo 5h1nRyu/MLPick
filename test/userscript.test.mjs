@@ -239,6 +239,16 @@ function fixture({
   };
 }
 
+test("the assistant and userscript use the extension icon", () => {
+  const icon = readFileSync(new URL("../" + manifest.icons[48], import.meta.url));
+  const data = "data:image/png;base64," + icon.toString("base64");
+  assert.equal(metadata.match(/^\/\/ @icon\s+(\S+)$/m)[1], data);
+  assert.ok(read("orical.css").includes(data));
+  for (const [size, path] of Object.entries(manifest.action.default_icon)) {
+    assert.equal(path, manifest.icons[size]);
+  }
+});
+
 test("generated userscript and update metadata use the same name and version as the extension", () => {
   assert.ok(script.startsWith(metadata));
   assert.match(metadata, /^\/\/ @version\s+(\d+\.\d+\.\d+)$/m);
@@ -318,6 +328,7 @@ test("new pages begin collapsed even after expanding or upgrading with an old pr
   assert.equal(homePanel.hidden, true);
   toggle.dispatchEvent(new Event("click"));
   assert.equal(homePanel.hidden, false);
+  assert.ok(homePanel.querySelector(".mlch-logo"));
   assert.equal(homePanel.firstElementChild.lastElementChild.textContent, "MLPick");
 
   const prediction = await open({ saved }, false);

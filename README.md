@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icons/128.png" alt="MLPick" width="112" height="112">
+</p>
+
 # MLPick · M.League 预测助手
 
 在桌面浏览器里辅助完成 M.LEAGUE 官方卡牌的着顺预测。支持 Chrome、Edge 扩展版和 Tampermonkey 油猴版，任选一种安装。

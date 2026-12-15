@@ -563,7 +563,6 @@ function mlchStartCardHelper(window, requestMatchData, version) {
 
   function icon(name) {
     const outlines = {
-      cards: "M8 7h12v14H8z M5 17H4V3h12v1 M12 15h4",
       bolt: "M13 2 5 14h6l-1 8 9-12h-6z",
       filter: "M3 4h18l-7 8v6l-4 2v-8z",
       swap: "M3 8h17l-4-4 M21 16H4l4 4",
@@ -645,7 +644,7 @@ function mlchStartCardHelper(window, requestMatchData, version) {
   function pageSection(title, home = false) {
     const section = element("section", "mlch-panel");
     const header = element("header", "mlch-header");
-    const leading = home ? symbol("cards") :
+    const leading = home ? element("span", "mlch-symbol mlch-logo") :
       action("mlch-symbol mlch-header-action", "back", `返回 ${appName}`, () => openPanel("home"), true);
     const heading = element("h2", "", title);
     heading.tabIndex = -1;
