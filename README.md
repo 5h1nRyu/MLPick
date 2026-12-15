@@ -10,9 +10,16 @@
 
 ## 实际效果截图
 
-| MLPick 首页 | 设置 |
-| --- | --- |
-| ![MLPick 首页，含一键填入和设置入口](docs/screenshots/assistant.png) | ![设置界面，含覆盖开关、默认排序策略和版本号](docs/screenshots/settings.png) |
+<table width="100%">
+  <tr>
+    <th width="50%">MLPick 首页</th>
+    <th width="50%">设置</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/assistant.png" width="100%" alt="MLPick 首页，含一键填入和设置入口"></td>
+    <td width="50%"><img src="docs/screenshots/settings.png" width="100%" alt="设置界面，含覆盖开关、默认排序策略和版本号"></td>
+  </tr>
+</table>
 
 截图来自在浏览器中运行的助手，使用演示赛况展示预测开放时的界面。
 
