@@ -10,8 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/5h1nRyu/MLPick/releases/latest/download/MLPick.user.js">油猴脚本</a> ·
-  <a href="https://github.com/5h1nRyu/MLPick/releases/latest/download/MLPick-extension.zip">浏览器扩展</a> ·
-  <a href="https://github.com/5h1nRyu/MLPick/releases">更新日志</a>
+  <a href="https://github.com/5h1nRyu/MLPick/releases/latest/download/MLPick-extension.zip">浏览器扩展</a>
 </p>
 
 ## 功能介绍
