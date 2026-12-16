@@ -41,7 +41,7 @@
 ### 油猴脚本
 
 1. 安装 [Tampermonkey](https://www.tampermonkey.net/)，开启「允许用户脚本」。如无此选项，请在扩展管理页开启「开发者模式」。
-2. [点击安装 MLPick](https://js.slice(8)})，在 Tampermonkey 中确认安装。
+2. [点击安装 MLPick](https://github.com/5h1nRyu/MLPick/releases/latest/download/MLPick.user.js)，在 Tampermonkey 中确认安装。
 
 ### 浏览器扩展
 
